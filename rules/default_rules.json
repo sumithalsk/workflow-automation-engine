@@ -1,0 +1,28 @@
+[
+  {
+    "id": "high_value_invoice",
+    "name": "Tag high value invoices",
+    "enabled": true,
+    "event_type": "invoice.created",
+    "conditions": [
+      {"field": "payload.amount", "op": ">=", "value": 1000}
+    ],
+    "actions": [
+      {"type": "tag", "value": "HIGH_VALUE"},
+      {"type": "set_field", "field": "payload.review_required", "value": true},
+      {"type": "log", "message": "High value invoice detected"}
+    ]
+  },
+  {
+    "id": "vendor_acme",
+    "name": "Route Acme invoices",
+    "enabled": true,
+    "event_type": "invoice.created",
+    "conditions": [
+      {"field": "payload.vendor", "op": "equals", "value": "Acme"}
+    ],
+    "actions": [
+      {"type": "set_field", "field": "payload.route", "value": "TEAM_AP"}
+    ]
+  }
+]
